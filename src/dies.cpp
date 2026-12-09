@@ -5237,6 +5237,11 @@ namespace dwarf
 				case DW_LANG_C89:
 				case DW_LANG_C_plus_plus:
 				case DW_LANG_C99:
+				/* DWARF 5 (gcc 11+ default) adds these; see its Table 7.17. */
+				case DW_LANG_C11:
+				case DW_LANG_C_plus_plus_03:
+				case DW_LANG_C_plus_plus_11:
+				case DW_LANG_C_plus_plus_14:
 					return (!t || (t.is_a<unspecified_type_die>() && 
 								(!t.name_here() || *t.name_here() == "void")))
 						|| (t.is_a<base_type_die>() &&
@@ -5384,7 +5389,12 @@ namespace dwarf
 				case DW_LANG_C:
 				case DW_LANG_C89:
 				case DW_LANG_C_plus_plus:
-				case DW_LANG_C99: {
+				case DW_LANG_C99:
+				/* DWARF 5 (gcc 11+ default) adds these; see its Table 7.17. */
+				case DW_LANG_C11:
+				case DW_LANG_C_plus_plus_03:
+				case DW_LANG_C_plus_plus_11:
+				case DW_LANG_C_plus_plus_14: {
 					const char *attempts[] = { "signed int", "int" };
 					size_t total_attempts = sizeof attempts / sizeof attempts[0];
 					for (unsigned i_attempt = 0; i_attempt < total_attempts; ++i_attempt)
@@ -5425,7 +5435,12 @@ namespace dwarf
 				case DW_LANG_C:
 				case DW_LANG_C89:
 				case DW_LANG_C_plus_plus:
-				case DW_LANG_C99: {
+				case DW_LANG_C99:
+				/* DWARF 5 (gcc 11+ default) adds these; see its Table 7.17. */
+				case DW_LANG_C11:
+				case DW_LANG_C_plus_plus_03:
+				case DW_LANG_C_plus_plus_11:
+				case DW_LANG_C_plus_plus_14: {
 					const char *attempts[] = { "unsigned int", "unsigned" };
 					size_t total_attempts = sizeof attempts / sizeof attempts[0];
 					for (unsigned i_attempt = 0; i_attempt < total_attempts; ++i_attempt)
