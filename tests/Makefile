@@ -17,7 +17,7 @@ $(info cases is $(cases))
 # toolchains rather than only on CI.
 CXXFLAGS += -I$(root)/include -O0 -fPIC -g -gdwarf-4 -std=c++14
 LDFLAGS += -L$(root)/lib -Wl,-rpath,$(root)/lib
-LDLIBS += -ldwarfpp -lelf $(LIBSRK31CXX_LIBS) $(LIBCXXFILENO_LIBS) -lboost_system -lboost_regex -lboost_filesystem -lz
+LDLIBS += -ldwarfpp -lelf $(LIBSRK31CXX_LIBS) $(LIBCXXFILENO_LIBS) -lboost_regex -lboost_filesystem -lz
 
 .PHONY: default
 default: all
