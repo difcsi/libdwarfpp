@@ -4,6 +4,11 @@ root := $(realpath $(dir $(THIS_MAKEFILE))/..)
 include $(root)/config.mk
 
 cases := $(filter-out makefile oprofile_data,$(shell cd $(root)/tests && find -mindepth 1 -maxdepth 1 -type d -name '[a-z]*' -print | while read f; do basename $$f ; done ))
+# EXCLUDE_CASES lets a caller (e.g. CI) skip specific cases. The -static cases
+# visible-named/grandchildren embed DWARF 5 debug info from the system static
+# libraries they pull in, which the legacy libdwarf backend cannot parse and
+# which cannot practically be rebuilt as DWARF 4; the libdw backend handles them.
+cases := $(filter-out $(EXCLUDE_CASES),$(cases))
 $(info cases is $(cases))
 
 TEST_DWARF_VERSION ?= 4
