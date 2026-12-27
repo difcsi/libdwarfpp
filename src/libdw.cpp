@@ -669,17 +669,16 @@ namespace dwarf
 		/* srcfiles: the file-name strings belong to libdw, so we hand back plain
 		 * const char* into the caller's vector -- no malloc'd char** to free.
 		 * libdw's dwarf_filesrc takes the DWARF file number directly. Numbers
-		 * start at 0 in DWARF 5 and at 1 before it, and element 0 is the first
-		 * (see compile_unit_die::source_file_first()). */
-		int dwarfpp_srcfiles(Dwarf_Die die, std::vector<const char*>& out)
+		 * start at 0 in version 5 line tables and at 1 in older ones, for which
+		 * libdw calls file 0 "???"; element 0 is file number *out_first. */
+		int dwarfpp_srcfiles(Dwarf_Die die, std::vector<const char*>& out, unsigned *out_first)
 		{
 			out.clear();
 			::Dwarf_Files *files = nullptr; size_t n = 0;
 			if (::dwarf_getsrcfiles(L(die), &files, &n) != 0) return DW_DLV_ERROR;
-			::Dwarf_Half version = 0;
-			if (::dwarf_cu_info(L(die)->cu, &version, nullptr, nullptr, nullptr,
-				nullptr, nullptr, nullptr) != 0) return DW_DLV_ERROR;
-			const size_t first = (version >= 5) ? 0 : 1;
+			const char *zero = n ? ::dwarf_filesrc(files, 0, nullptr, nullptr) : nullptr;
+			const size_t first = (zero && strcmp(zero, "???") != 0) ? 0 : 1;
+			*out_first = first;
 			if (n <= first) return DW_DLV_NO_ENTRY;
 			for (size_t i = first; i < n; ++i)
 			{

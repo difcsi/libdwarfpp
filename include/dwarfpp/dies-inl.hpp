@@ -30,13 +30,14 @@ namespace dwarf
 			//if (!names) throw Error(current_dwarf_error, 0);
 			/* Source file numbers start from 1 before DWARF 5, where zero means
 			 * "no source file". However, our array is indexed beginning zero! */
-			assert(o < source_file_first() + names.get_len()); // FIXME: how to report error? ("throw No_entry();"?)
-			return names[o - source_file_first()];
+			assert(o < names.get_first() + names.get_len()); // FIXME: how to report error? ("throw No_entry();"?)
+			return names[o - names.get_first()];
 		}
 
 		inline unsigned compile_unit_die::source_file_first() const
 		{
-			return get_version_stamp() >= 5 ? 0 : 1;
+			StringList names(d);
+			return names.get_first();
 		}
 
 		inline unsigned compile_unit_die::source_file_count() const
