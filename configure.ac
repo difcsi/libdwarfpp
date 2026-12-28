@@ -111,8 +111,6 @@ AC_CHECK_HEADER([boost/serialization/traits.hpp], [], [AC_MSG_FAILURE([boost::se
 AC_CHECK_LIB([boost_serialization],[main],[],[AC_MSG_FAILURE([boost::serialization is required])],[])ac_cv_lib_boost_serialization=ac_cv_lib_boost_serialization_main
 
 AC_CHECK_HEADER([boost/system/api_config.hpp], [], [AC_MSG_FAILURE([boost::system is required])])
-AC_CHECK_LIB([boost_system],[main],[],[AC_MSG_FAILURE([boost::system is required])],[])ac_cv_lib_boost_system=ac_cv_lib_boost_system_main
-
 
 AC_CHECK_LIB(elf, [elf_begin], [], [AC_MSG_FAILURE([libelf is required])])
 if test "x$DWARFPP_USE_LIBDW" = x1; then
