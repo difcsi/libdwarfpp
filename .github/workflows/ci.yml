@@ -6,23 +6,22 @@ on:
     branches: [master]
   pull_request:
 
+# On the self-hosted runner on er-colo-inf01, in its libdwarfpp-ci image (Ubuntu 26.04 with the build
+# and test dependencies), which is defined and built on that machine. The runner only takes jobs from
+# difcsi or stephenrkell.
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, libdwarfpp]
+    container: localhost:5000/libdwarfpp-ci:1
     steps:
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y git build-essential make time \
-            autoconf automake libtool pkg-config autoconf-archive \
-            g++ python3 \
-            libelf-dev libzstd-dev libboost-iostreams-dev libboost-regex-dev \
-            libboost-serialization-dev libboost-filesystem-dev
-
       - name: Checkout (with submodules)
         uses: actions/checkout@v4
         with:
           submodules: recursive
+
+      # the runner keeps its checkout between runs, so start from clean submodules too
+      - name: Clean submodules
+        run: git submodule foreach --recursive -q 'git clean -ffdxq && git reset -q --hard'
 
       - name: Build submodules
         run: make -C contrib -j 2
